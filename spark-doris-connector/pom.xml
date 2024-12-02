@@ -26,7 +26,7 @@
         <version>29</version>
     </parent>
     <groupId>org.apache.doris</groupId>
-    <artifactId>spark-doris-connector</artifactId>
+    <artifactId>dxy-spark-doris-connector-${spark.major.version}_${scala.major.version}</artifactId>
     <version>${revision}</version>
     <packaging>pom</packaging>
     <name>Spark Doris Connector</name>
@@ -80,10 +80,10 @@
 
     <properties>
         <revision>25.1.0-SNAPSHOT</revision>
-        <spark.version>2.4.8</spark.version>
-        <spark.major.version>2.4</spark.major.version>
-        <scala.version>2.11.12</scala.version>
-        <scala.major.version>2.11</scala.major.version>
+        <spark.version>3.3.4</spark.version>
+        <spark.major.version>3.3</spark.major.version>
+        <scala.version>2.12.10</scala.version>
+        <scala.major.version>2.12</scala.major.version>
         <libthrift.version>0.16.0</libthrift.version>
         <arrow.version>15.0.2</arrow.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -513,6 +513,8 @@
                     <configuration>
                         <filters>
                             <filter>
+                                <!-- Do not copy the signatures in the META-INF folder.
+                                Otherwise, this might cause SecurityExceptions when using the JAR. -->
                                 <artifact>*:*</artifact>
                                 <excludes>
                                     <exclude>META-INF/*.SF</exclude>
@@ -570,6 +572,7 @@
                             <transformer
                                     implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
                         </transformers>
+                        <!-- <minimizeJar>true</minimizeJar> -->
                     </configuration>
                     <executions>
                         <execution>
@@ -855,9 +858,9 @@
                 <activeByDefault>true</activeByDefault>
             </activation>
             <properties>
-                <spark.version>3.3.0</spark.version>
+                <spark.version>3.3.4</spark.version>
                 <spark.major.version>3.3</spark.major.version>
-                <scala.version>2.12.18</scala.version>
+                <scala.version>2.12.10</scala.version>
                 <scala.major.version>2.12</scala.major.version>
             </properties>
         </profile>
@@ -881,4 +884,16 @@
         </profile>
     </profiles>
 
+    <distributionManagement>
+        <repository>
+            <id>nexus-releases</id>
+            <name>Nexus Release Repository</name>
+            <url>https://nexus.k8s.qc.host.dxy/repository/maven-releases/</url>
+        </repository>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>Nexus Snapshot Repository</name>
+            <url>https://nexus.k8s.qc.host.dxy/repository/maven-snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
 </project>
