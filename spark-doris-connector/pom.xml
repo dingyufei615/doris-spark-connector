@@ -26,7 +26,7 @@
         <version>29</version>
     </parent>
     <groupId>org.apache.doris</groupId>
-    <artifactId>spark-doris-connector-${spark.major.version}_${scala.major.version}</artifactId>
+    <artifactId>dxy-spark-doris-connector-${spark.major.version}_${scala.major.version}</artifactId>
     <version>${revision}</version>
     <name>Spark Doris Connector</name>
     <url>https://doris.apache.org/</url>
@@ -68,12 +68,12 @@
 
     <properties>
         <revision>1.4.0-SNAPSHOT</revision>
-        <spark.version>3.1.2</spark.version>
-        <spark.major.version>3.1</spark.major.version>
+        <spark.version>3.3.4</spark.version>
+        <spark.major.version>3.3</spark.major.version>
         <scala.version>2.12.10</scala.version>
         <scala.major.version>2.12</scala.major.version>
         <libthrift.version>0.16.0</libthrift.version>
-        <arrow.version>15.0.2</arrow.version>
+        <arrow.version>13.0.0</arrow.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.scm.id>github</project.scm.id>
         <netty.version>4.1.104.Final</netty.version>
@@ -658,9 +658,84 @@
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-deploy-plugin</artifactId>
                     </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-enforcer-plugin</artifactId>
+                        <version>3.4.1</version>
+                        <executions>
+                            <execution>
+                                <id>enforce-java</id>
+                                <goals>
+                                    <goal>enforce</goal>
+                                </goals>
+                                <configuration>
+                                    <rules>
+                                        <!-- 确保 Maven 和 JDK 版本符合要求 -->
+                                        <requireJavaVersion>
+                                            <version>[1.8,1.9)</version>
+                                            <message>项目必须使用 JDK 1.8!</message>
+                                        </requireJavaVersion>
+                                        <requireMavenVersion>
+                                            <version>[3.2.5,)</version>
+                                            <message>需要 Maven 3.2.5 或更高版本!</message>
+                                        </requireMavenVersion>
+
+                                        <!-- 检查所有依赖项的字节码版本 -->
+                                        <enforceBytecodeVersion>
+                                            <maxJdkVersion>${java.version}</maxJdkVersion>
+                                            <excludes>
+                                                <!-- 如果有特殊需求，可以在这里排除特定依赖 -->
+                                                <!--
+                                                <exclude>com.example:library:*</exclude>
+                                                -->
+                                            </excludes>
+                                        </enforceBytecodeVersion>
+
+                                        <!-- 禁止重复依赖 -->
+                                        <banDuplicatePomDependencyVersions/>
+
+                                        <!-- 依赖收敛原则：禁止同一个依赖出现多个版本 -->
+                                        <dependencyConvergence/>
+                                    </rules>
+                                    <fail>true</fail>
+                                </configuration>
+                            </execution>
+                        </executions>
+                        <dependencies>
+                            <dependency>
+                                <groupId>org.codehaus.mojo</groupId>
+                                <artifactId>extra-enforcer-rules</artifactId>
+                                <version>1.7.0</version>
+                            </dependency>
+                        </dependencies>
+                    </plugin>
+
+                    <!-- 编译插件配置 -->
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <version>3.11.0</version>
+                        <configuration>
+                            <source>${java.version}</source>
+                            <target>${java.version}</target>
+                            <encoding>${project.build.sourceEncoding}</encoding>
+                        </configuration>
+                    </plugin>
                 </plugins>
             </build>
         </profile>
     </profiles>
 
+    <distributionManagement>
+        <repository>
+            <id>nexus-releases</id>
+            <name>Nexus Release Repository</name>
+            <url>https://nexus.k8s.qc.host.dxy/repository/maven-releases/</url>
+        </repository>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>Nexus Snapshot Repository</name>
+            <url>https://nexus.k8s.qc.host.dxy/repository/maven-snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
 </project>
