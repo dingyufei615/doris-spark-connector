@@ -20,9 +20,10 @@ package org.apache.doris.spark.cfg;
 import com.google.common.base.Preconditions;
 import org.apache.spark.SparkConf;
 import scala.Option;
-import scala.Serializable;
+
 import scala.Tuple2;
 
+import java.io.Serializable;
 import java.util.Properties;
 
 public class SparkSettings extends Settings implements Serializable {

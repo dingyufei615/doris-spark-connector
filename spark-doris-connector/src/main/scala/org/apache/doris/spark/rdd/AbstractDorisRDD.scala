@@ -17,7 +17,7 @@
 
 package org.apache.doris.spark.rdd
 
-import scala.collection.JavaConversions._
+import scala.jdk.CollectionConverters._
 import scala.reflect.ClassTag
 
 import org.apache.doris.spark.cfg.SparkSettings
@@ -32,7 +32,7 @@ private[spark] abstract class AbstractDorisRDD[T: ClassTag](
     extends RDD[T](sc, Nil) {
 
   override def getPartitions: Array[Partition] = {
-    dorisPartitions.zipWithIndex.map { case (dorisPartition, idx) =>
+    dorisPartitions.asScala.zipWithIndex.map { case (dorisPartition, idx) =>
       new DorisPartition(id, idx, dorisPartition)
     }.toArray
   }
@@ -51,7 +51,7 @@ private[spark] abstract class AbstractDorisRDD[T: ClassTag](
    */
   @transient private[spark] lazy val dorisCfg = {
     val cfg = new SparkSettings(sc.getConf)
-    cfg.merge(params)
+    cfg.merge(params.asJava)
   }
 
   @transient private[spark] lazy val dorisPartitions = {

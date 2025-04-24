@@ -55,5 +55,5 @@ private[spark] class ScalaDorisRow(rowOrder: Seq[String]) extends Row {
 
   override def copy(): Row = this
 
-  override def toSeq: Seq[Any] = values
+  override def toSeq: Seq[Any] = values.toSeq
 }

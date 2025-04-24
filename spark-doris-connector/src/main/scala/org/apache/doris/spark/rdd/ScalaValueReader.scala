@@ -22,7 +22,7 @@ import org.apache.doris.sdk.thrift.{TScanCloseParams, TScanNextBatchParams, TSca
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent._
 import java.util.concurrent.locks.{Condition, Lock, ReentrantLock}
-import scala.collection.JavaConversions._
+import scala.jdk.CollectionConverters._
 import scala.util.Try
 
 import org.apache.doris.spark.backend.BackendClient
@@ -89,7 +89,7 @@ class ScalaValueReader(partition: PartitionDefinition, settings: Settings) exten
     params.cluster = DORIS_DEFAULT_CLUSTER
     params.database = partition.getDatabase
     params.table = partition.getTable
-    params.tablet_ids = partition.getTabletIds.toList
+    params.tablet_ids = partition.getTabletIds.asScala.toList.asJava
     params.opaqued_query_plan = partition.getQueryPlan
 
     // max row number of one read batch
@@ -136,7 +136,7 @@ class ScalaValueReader(partition: PartitionDefinition, settings: Settings) exten
   protected val openResult: TScanOpenResult = lockClient(_.openScanner(openParams))
   protected val contextId: String = openResult.getContextId
   protected val schema: Schema =
-    SchemaUtils.convertToSchema(openResult.getSelectedColumns, settings)
+    SchemaUtils.convertToSchema(openResult.getSelectedColumns.asScala.toSeq, settings)
 
   private[this] val asyncThread: Thread = new Thread {
     override def run(): Unit = {

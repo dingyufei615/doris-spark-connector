@@ -32,7 +32,8 @@ import org.apache.spark.sql.catalyst.util.DateTimeUtils
 import org.apache.spark.sql.types._
 import org.slf4j.LoggerFactory
 
-import scala.collection.JavaConversions._
+import scala.collection.convert.ImplicitConversions.`collection AsScalaIterable`
+import scala.jdk.CollectionConverters._
 import scala.collection.mutable
 
 private[spark] object SchemaUtils {
@@ -91,7 +92,7 @@ private[spark] object SchemaUtils {
           true
         )
       )
-    DataTypes.createStructType(fields)
+    DataTypes.createStructType(fields.toSeq.asJava)
   }
 
   /**
@@ -227,7 +228,7 @@ private[spark] object SchemaUtils {
           val map = new java.util.TreeMap[String, Any]()
           var i = 0
           while (i < structData.numFields) {
-            val field = st.get(i)
+            val field = st.asJava.get(i)
             map.put(field.name, rowColumnValue(structData, i, field.dataType))
             i += 1
           }
