@@ -65,7 +65,7 @@ abstract class DorisTableBase(identifier: Identifier, config: DorisConfig, schem
   private implicit def dorisSchemaToStructType(dorisSchema: Schema): StructType = {
     StructType(dorisSchema.getProperties.asScala.map(field => {
       StructField(field.getName, SchemaConvertors.toCatalystType(field.getType, field.getPrecision, field.getScale))
-    }))
+    }).toSeq)
   }
 
   protected def createScanBuilder(config: DorisConfig, schema: StructType): ScanBuilder

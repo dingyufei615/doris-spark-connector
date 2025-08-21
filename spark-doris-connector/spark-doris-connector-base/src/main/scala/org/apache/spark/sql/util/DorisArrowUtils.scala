@@ -105,7 +105,7 @@ object DorisArrowUtils {
         val fields = field.getChildren().asScala.map { child =>
           val dt = fromArrowField(child)
           StructField(child.getName, dt, child.isNullable)
-        }
+        }.toSeq
         StructType(fields)
       case arrowType => fromArrowType(arrowType)
     }

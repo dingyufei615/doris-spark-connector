@@ -47,7 +47,7 @@ private[sql] class DorisRelation(
     val dorisSchema = frontend.getTableSchema(tableIdentifierArr(0), tableIdentifierArr(1))
     StructType(dorisSchema.getProperties.asScala.map(field => {
       StructField(field.getName, SchemaConvertors.toCatalystType(field.getType, field.getPrecision, field.getScale))
-    }))
+    }).toSeq)
 
   }
 
