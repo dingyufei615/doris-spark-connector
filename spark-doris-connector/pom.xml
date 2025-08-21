@@ -26,8 +26,8 @@
         <version>29</version>
     </parent>
     <groupId>org.apache.doris</groupId>
-    <artifactId>dxy-spark-doris-connector-${spark.major.version}_${scala.major.version}</artifactId>
-    <version>${revision}</version>
+    <artifactId>spark-doris-connector-3.3_2.13</artifactId>
+    <version>25.1.0-jdk17-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>Spark Doris Connector</name>
     <url>https://doris.apache.org/</url>
@@ -79,11 +79,11 @@
     </mailingLists>
 
     <properties>
-        <revision>25.1.0-SNAPSHOT</revision>
+        <revision>25.1.0-jdk17-SNAPSHOT</revision>
         <spark.version>3.3.4</spark.version>
         <spark.major.version>3.3</spark.major.version>
-        <scala.version>2.12.10</scala.version>
-        <scala.major.version>2.12</scala.major.version>
+        <scala.version>2.13.16</scala.version>
+        <scala.major.version>2.13</scala.major.version>
         <libthrift.version>0.16.0</libthrift.version>
         <arrow.version>15.0.2</arrow.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -483,7 +483,7 @@
                 <plugin>
                     <groupId>net.alchim31.maven</groupId>
                     <artifactId>scala-maven-plugin</artifactId>
-                    <version>3.4.1</version>
+                    <version>4.8.1</version>
                     <executions>
                         <execution>
                             <id>scala-compile-first</id>
@@ -587,8 +587,8 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
                     <configuration>
-                        <source>8</source>
-                        <target>8</target>
+                        <source>17</source>
+                        <target>17</target>
                     </configuration>
                 </plugin>
                 <plugin>
@@ -729,7 +729,7 @@
                             <artifactId>maven-javadoc-plugin</artifactId>
                             <configuration>
                                 <skip>true</skip>
-                                <source>8</source>
+                                <source>17</source>
                                 <failOnError>false</failOnError>
                             </configuration>
                             <executions>
