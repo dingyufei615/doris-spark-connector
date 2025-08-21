@@ -853,7 +853,7 @@
             </properties>
         </profile>
         <profile>
-            <id>spark-3.3</id>
+            <id>spark-3.3-2.12</id>
             <activation>
                 <activeByDefault>true</activeByDefault>
             </activation>
@@ -862,6 +862,18 @@
                 <spark.major.version>3.3</spark.major.version>
                 <scala.version>2.12.10</scala.version>
                 <scala.major.version>2.12</scala.major.version>
+            </properties>
+        </profile>
+        <profile>
+            <id>spark-3.3-2.13</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <spark.version>3.3.4</spark.version>
+                <spark.major.version>3.3</spark.major.version>
+                <scala.version>2.13.16</scala.version>
+                <scala.major.version>2.13</scala.major.version>
             </properties>
         </profile>
         <profile>
